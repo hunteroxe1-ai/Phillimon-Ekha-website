@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Phillimon Ekha</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    position:relative;
+}
+
+/* BACKGROUND MOVING TEXT */
+
+.background-text{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:1;
+}
+
+.background-text span{
+    position:absolute;
+    color:rgba(255,255,255,0.14);
+    font-size:20px;
+    font-weight:bold;
+    white-space:nowrap;
+    text-shadow:0 0 8px rgba(255,255,255,0.3);
+    animation:moveText linear infinite;
+}
+
+@keyframes moveText{
+    from{
+        transform:translateX(120%);
+    }
+    to{
+        transform:translateX(-120%);
+    }
+}
+
+/* HEAVY LIGHTNING */
+
+.lightning{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+    z-index:2;
+    pointer-events:none;
+    animation:flash 4s infinite;
+}
+
+@keyframes flash{
+
+    0%,90%,100%{
+        opacity:0;
+    }
+
+    91%{
+        opacity:0.15;
+    }
+
+    92%{
+        opacity:0;
+    }
+
+    93%{
+        opacity:0.25;
+    }
+
+    94%{
+        opacity:0;
+    }
+
+    95%{
+        opacity:0.12;
+    }
+}
+
+/* LIGHTNING LINES */
+
+.bolt{
+    position:absolute;
+    width:4px;
+    height:100vh;
+    background:white;
+    box-shadow:
+    0 0 20px white,
+    0 0 40px cyan,
+    0 0 60px white;
+    opacity:0;
+    z-index:2;
+}
+
+.bolt1{
+    left:15%;
+    animation:boltFlash 5s infinite;
+}
+
+.bolt2{
+    right:20%;
+    animation:boltFlash 7s infinite;
+}
+
+.bolt3{
+    left:50%;
+    animation:boltFlash 6s infinite;
+}
+
+@keyframes boltFlash{
+
+    0%,95%,100%{
+        opacity:0;
+    }
+
+    96%{
+        opacity:1;
+    }
+
+    97%{
+        opacity:0;
+    }
+
+    98%{
+        opacity:1;
+    }
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    position:relative;
+    z-index:5;
+    text-align:center;
+}
+
+/* SKULL */
+
+.skull{
+    position:relative;
+    font-size:190px;
+    filter:
+    drop-shadow(0 0 20px red)
+    drop-shadow(0 0 40px orange);
+}
+
+/* FIRE EYES */
+
+.eye{
+    position:absolute;
+    width:24px;
+    height:42px;
+    background:orange;
+    border-radius:50%;
+    top:80px;
+
+    animation:fire 0.12s infinite alternate;
+
+    box-shadow:
+    0 0 10px orange,
+    0 0 20px red,
+    0 0 50px orange;
+}
+
+.left-eye{
+    left:60px;
+}
+
+.right-eye{
+    right:60px;
+}
+
+@keyframes fire{
+
+    0%{
+        transform:scaleY(1);
+        background:orange;
+    }
+
+    100%{
+        transform:scaleY(1.5);
+        background:red;
+    }
+}
+
+/* SMOKE */
+
+.smoke{
+    position:absolute;
+    width:340px;
+    height:340px;
+    background:radial-gradient(circle, rgba(255,0,0,0.25), transparent 70%);
+    border-radius:50%;
+    filter:blur(40px);
+    top:-50px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:-1;
+    animation:smokeMove 6s infinite alternate;
+}
+
+@keyframes smokeMove{
+
+    from{
+        transform:translateX(-50%) scale(1);
+    }
+
+    to{
+        transform:translateX(-50%) scale(1.15);
+    }
+}
+
+/* TITLE */
+
+.title{
+    margin-top:20px;
+    font-size:44px;
+    font-weight:bold;
+
+    animation:colorChange 5s infinite;
+
+    text-shadow:
+    0 0 10px red,
+    0 0 20px orange,
+    0 0 40px red;
+}
+
+@keyframes colorChange{
+
+    0%{
+        color:#ff0000;
+    }
+
+    25%{
+        color:#ff8800;
+    }
+
+    50%{
+        color:#00ffee;
+    }
+
+    75%{
+        color:#ff00ff;
+    }
+
+    100%{
+        color:#ff0000;
+    }
+}
+
+/* SUBTITLE */
+
+.subtitle{
+    margin-top:10px;
+    font-size:18px;
+    letter-spacing:4px;
+    color:#ddd;
+    text-transform:uppercase;
+}
+
+/* MESSAGE */
+
+.message{
+    margin-top:25px;
+    max-width:750px;
+    padding:0 20px;
+    color:#bbb;
+    line-height:1.9;
+    font-size:15px;
+    text-shadow:0 0 10px rgba(255,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .skull{
+        font-size:130px;
+    }
+
+    .eye{
+        width:15px;
+        height:30px;
+        top:56px;
+    }
+
+    .left-eye{
+        left:40px;
+    }
+
+    .right-eye{
+        right:40px;
+    }
+
+    .title{
+        font-size:28px;
+    }
+
+    .subtitle{
+        font-size:12px;
+    }
+
+    .message{
+        font-size:13px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MOVING TEXT -->
+
+<div class="background-text">
+
+<span style="top:10%; animation-duration:16s;">
+WELCOME TO THE WORLD OF PHILLIMON EKHA • LEARN TECHNOLOGY • BUILD YOUR FUTURE
+</span>
+
+<span style="top:25%; animation-duration:20s;">
+IF YOU WANT TO LEARN CODING, CYBER SECURITY, WEB DESIGN OR DIGITAL SKILLS... FIND PHILLIMON EKHA
+</span>
+
+<span style="top:40%; animation-duration:18s;">
+NEVER FEAR TECHNOLOGY • KNOWLEDGE IS POWER • KEEP LEARNING EVERY DAY
+</span>
+
+<span style="top:55%; animation-duration:22s;">
+PROGRAMMING • ETHICAL HACKING • GRAPHIC DESIGN • WEBSITE DEVELOPMENT
+</span>
+
+<span style="top:70%; animation-duration:17s;">
+BORN TO CREATE WHAT OTHERS FEAR
+</span>
+
+<span style="top:85%; animation-duration:24s;">
+THE FUTURE BELONGS TO CREATORS • STAY CREATIVE • STAY POWERFUL
+</span>
+
+</div>
+
+<!-- HEAVY LIGHTNING -->
+
+<div class="lightning"></div>
+
+<div class="bolt bolt1"></div>
+<div class="bolt bolt2"></div>
+<div class="bolt bolt3"></div>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+<div class="smoke"></div>
+
+<div class="skull">
+
+☠️
+
+<div class="eye left-eye"></div>
+<div class="eye right-eye"></div>
+
+</div>
+
+<div class="title">
+Ndine Phillimon Ekha...
+</div>
+
+<div class="subtitle">
+Born To Create What Others Fear
+</div>
+
+<div class="message">
+
+Welcome to my world of creativity, technology, and innovation.  
+If you want to learn website development, programming, cyber security, ethical hacking, graphic design, and powerful digital skills, you are in the right place.  
+
+Never stop learning.  
+Never fear technology.  
+The future belongs to creators.
+
+</div>
+
+</div>
+
+<!-- SOUND -->
+
+<audio autoplay loop>
+
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4d1f65cbe4.mp3?filename=dark-atmosphere-110997.mp3" type="audio/mpeg">
+
+</audio>
+
+</body>
+</html>
